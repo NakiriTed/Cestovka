@@ -26,23 +26,23 @@ export function KoreaGuidePage() {
   ];
 
   return (
-    <main style={{ maxWidth: '1200px', margin: '0 auto', padding: '6rem 2rem 3rem' }}>
+    <main className="guide-main" style={{ maxWidth: '1200px', margin: '0 auto', padding: 'clamp(4.5rem, 8vw, 6rem) clamp(0.75rem, 3vw, 2rem) 3rem' }}>
       
       {/* Title & Banner */}
-      <div className="glass" style={{ padding: '2.5rem', borderRadius: '24px', marginBottom: '2rem' }}>
+      <div className="glass" style={{ padding: 'clamp(1.25rem, 4vw, 2.5rem)', borderRadius: '24px', marginBottom: '1.5rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '15px', flexWrap: 'wrap' }}>
-          <span style={{ fontSize: '3rem' }}>🇰🇷</span>
+          <span style={{ fontSize: '2.5rem' }}>🇰🇷</span>
           <div>
-            <h1 style={{ fontSize: '2.8rem', margin: 0 }}>{isEn ? 'South Korea (Daehan Minguk)' : 'Jižní Korea (Daehan Minguk)'}</h1>
-            <p style={{ color: 'var(--text-muted)', fontSize: '1.1rem', margin: 0 }}>{isEn ? 'Republic of Korea • Home of K-pop, Technology & Royal Traditions' : 'Korejská republika • Kolébka K-popu, technologií a tradic'}</p>
+            <h1 style={{ fontSize: 'clamp(1.6rem, 5vw, 2.8rem)', margin: 0 }}>{isEn ? 'South Korea (Daehan Minguk)' : 'Jižní Korea (Daehan Minguk)'}</h1>
+            <p style={{ color: 'var(--text-muted)', fontSize: 'clamp(0.95rem, 2.5vw, 1.1rem)', margin: 0 }}>{isEn ? 'Republic of Korea • Home of K-pop, Technology & Royal Traditions' : 'Korejská republika • Kolébka K-popu, technologií a tradic'}</p>
           </div>
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 340px', gap: '2rem', alignItems: 'flex-start' }}>
+      <div className="guide-layout" style={{ display: 'grid', gridTemplateColumns: '1fr 340px', gap: '2rem', alignItems: 'flex-start' }}>
         
         {/* Main Content Article Column */}
-        <div className="glass" style={{ padding: '2.5rem', borderRadius: '24px' }}>
+        <div className="glass" style={{ padding: 'clamp(1.25rem, 4vw, 2.5rem)', borderRadius: '24px', minWidth: 0 }}>
           
           {/* Table of contents (Obsah) */}
           <div style={{ background: 'rgba(255,255,255,0.03)', padding: '1.2rem 1.8rem', borderRadius: '16px', border: '1px solid var(--glass-border)', marginBottom: '2rem' }}>

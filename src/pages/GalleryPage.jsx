@@ -225,7 +225,7 @@ export function GalleryPage() {
           </div>
 
           <form onSubmit={handleAddPhoto}>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '1rem', marginBottom: '1rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: '1rem', marginBottom: '1rem' }}>
               <div className="form-group">
                 <label htmlFor="gal-type">{isEn ? 'Type' : 'Typ'}</label>
                 <select id="gal-type" value={newType} onChange={e => setNewType(e.target.value)} style={{ width: '100%', padding: '0.8rem', borderRadius: '8px', border: '1px solid var(--glass-border)', background: 'rgba(15,15,25,0.9)', color: 'var(--text-main)' }}>
@@ -289,7 +289,7 @@ export function GalleryPage() {
           <p style={{ color: 'var(--text-muted)' }}>{isEn ? 'Try changing the country or city filter.' : 'Zkuste změnit výběr země nebo města.'}</p>
         </div>
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '1.5rem' }}>
           {filteredItems.map((p) => {
             const displayTitle = (isEn && EN_GALLERY_TITLES[p.title]) ? EN_GALLERY_TITLES[p.title] : p.title;
             const displayPlace = localizePlace(p.place || p.city);

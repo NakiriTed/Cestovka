@@ -87,30 +87,44 @@ export function Navbar() {
             </NavLink>
           </li>
 
-          {mobileMenuOpen && !currentUser && (
+          {mobileMenuOpen && (
             <li className="mobile-nav-login-li">
-              <button onClick={() => { closeMobileMenu(); openLoginModal(); }}>
-                <i className="fa-solid fa-right-to-bracket"></i> {t('nav.login', 'Přihlásit se')}
-              </button>
+              {!currentUser ? (
+                <button onClick={() => { closeMobileMenu(); openLoginModal(); }}>
+                  <i className="fa-solid fa-right-to-bracket"></i> {t('nav.login', 'Přihlásit se')}
+                </button>
+              ) : (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+                  <Link to="/profile" onClick={closeMobileMenu} style={{ padding: '0.8rem', borderRadius: '20px', background: 'rgba(255,255,255,0.08)', color: 'var(--text-main)', fontWeight: 700 }}>
+                    <i className="fa-solid fa-circle-user"></i> {t('nav.profile', 'Profil')}
+                  </Link>
+                  <button onClick={() => { closeMobileMenu(); logout(); }} style={{ background: 'rgba(231,76,60,0.2)', border: '1px solid #e74c3c' }}>
+                    <i className="fa-solid fa-right-from-bracket"></i> {currentLang === 'en' ? 'Sign Out' : 'Odhlásit se'}
+                  </button>
+                </div>
+              )}
+              <Link to="/admin" onClick={closeMobileMenu} style={{ marginTop: '0.6rem', fontSize: '0.9rem', color: 'var(--text-muted)', padding: '0.5rem' }}>
+                <i className="fa-solid fa-user-lock"></i> Admin CMS
+              </Link>
             </li>
           )}
         </ul>
 
-        <div style={{ display: 'flex', gap: '6px', alignItems: 'center', flexShrink: 0 }}>
-          <div id="nav-auth-container" style={{ display: 'flex', alignItems: 'center', gap: '5px', marginRight: '5px' }}>
+        <div className="nav-actions" style={{ display: 'flex', gap: '6px', alignItems: 'center', flexShrink: 0 }}>
+          <div id="nav-auth-container" style={{ display: 'flex', alignItems: 'center', gap: '5px', marginRight: '2px' }}>
             {currentUser ? (
               <>
                 <Link to="/profile" style={{ color: 'var(--accent-color)', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '4px', marginRight: '2px' }}>
                   {userProfile?.avatarUrl ? (
-                    <img src={userProfile.avatarUrl} alt="Avatar" style={{ width: '35px', height: '35px', borderRadius: '50%', objectFit: 'cover' }} />
+                    <img src={userProfile.avatarUrl} alt="Avatar" style={{ width: '32px', height: '32px', borderRadius: '50%', objectFit: 'cover' }} />
                   ) : (
-                    <i className="fa-solid fa-circle-user" style={{ fontSize: '1.5rem' }}></i>
+                    <i className="fa-solid fa-circle-user" style={{ fontSize: '1.4rem' }}></i>
                   )}
                   <span style={{ fontSize: '0.9rem', fontWeight: 'bold', color: 'var(--text-main)' }} className="hide-mobile">
                     {t('nav.profile', 'Profil')}
                   </span>
                 </Link>
-                <button onClick={logout} className="btn btn-icon" style={{ background: 'transparent', color: 'var(--text-muted)', fontSize: '1.1rem', cursor: 'pointer', border: 'none', padding: '4px' }} title="Odhlásit se">
+                <button onClick={logout} className="btn btn-icon hide-mobile" style={{ background: 'transparent', color: 'var(--text-muted)', fontSize: '1.1rem', cursor: 'pointer', border: 'none', padding: '4px' }} title="Odhlásit se">
                   <i className="fa-solid fa-right-from-bracket"></i>
                 </button>
               </>
@@ -131,7 +145,7 @@ export function Navbar() {
             )}
           </div>
 
-          <Link to="/admin" className="theme-toggle" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', width: '40px', height: '40px', borderRadius: '50%' }} title="Admin Login">
+          <Link to="/admin" className="theme-toggle nav-admin-link" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center', width: '38px', height: '38px', borderRadius: '50%' }} title="Admin Login">
             <i className="fa-solid fa-user-lock"></i>
           </Link>
 

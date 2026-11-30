@@ -604,24 +604,24 @@ Způsob platby: ${paymentMethod === 'stripe' ? 'Online karta (Stripe) - Zaplacen
       {activeDetailPlan ? (() => {
         const dp = localizePlan(activeDetailPlan);
         return (
-        <div className="glass" style={{ padding: '3rem', borderRadius: '24px' }}>
+        <div className="glass planner-detail-card" style={{ padding: 'clamp(1.25rem, 4vw, 3rem)', borderRadius: '24px' }}>
           <button 
             className="btn" 
-            style={{ background: 'rgba(255,255,255,0.1)', color: '#fff', marginBottom: '2rem' }}
+            style={{ background: 'rgba(255,255,255,0.1)', color: '#fff', marginBottom: '1.5rem' }}
             onClick={() => setActiveDetailPlan(null)}
           >
             <i className="fa-solid fa-arrow-left"></i> {isEn ? 'Back to All Trips' : 'Zpět na přehled zájezdů'}
           </button>
 
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1.5rem' }}>
-            <div>
-              <span className="phrase-category-tag" style={{ fontSize: '0.9rem', padding: '4px 12px', marginBottom: '0.5rem', display: 'inline-block' }}>
+          <div className="planner-detail-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1.5rem' }}>
+            <div style={{ flex: '1 1 300px', minWidth: 0 }}>
+              <span className="phrase-category-tag" style={{ position: 'static', fontSize: '0.85rem', padding: '4px 12px', marginBottom: '0.5rem', display: 'inline-block' }}>
                 {dp.country} &bull; {dp.tag}
               </span>
-              <h1 style={{ fontSize: '2.5rem', margin: '0.5rem 0' }}>{dp.title}</h1>
-              <p style={{ color: 'var(--text-muted)', fontSize: '1.1rem', maxWidth: '700px' }}>{dp.desc}</p>
+              <h1 style={{ fontSize: 'clamp(1.6rem, 5vw, 2.5rem)', margin: '0.5rem 0', lineHeight: 1.2 }}>{dp.title}</h1>
+              <p style={{ color: 'var(--text-muted)', fontSize: 'clamp(0.95rem, 2.5vw, 1.1rem)', maxWidth: '700px' }}>{dp.desc}</p>
             </div>
-            <div style={{ textAlign: 'right' }}>
+            <div className="planner-detail-price-box" style={{ textAlign: 'right' }}>
               <div style={{ fontSize: '2.2rem', fontWeight: 800, color: 'var(--accent-color)' }}>
                 {dp.price.toLocaleString('cs-CZ')} Kč
               </div>
@@ -735,8 +735,8 @@ Způsob platby: ${paymentMethod === 'stripe' ? 'Online karta (Stripe) - Zaplacen
               )}
 
               {/* Included / Not Included */}
-              <div className="glass" style={{ padding: '1.5rem 2rem', borderRadius: '20px' }}>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
+              <div className="glass" style={{ padding: 'clamp(1.1rem, 3vw, 1.5rem) clamp(1.1rem, 3vw, 2rem)', borderRadius: '20px' }}>
+                <div className="included-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '1.5rem' }}>
                   <div>
                     <div style={{ fontWeight: 700, color: '#2ecc71', marginBottom: '0.7rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
                       <i className="fa-solid fa-circle-check"></i> {isEn ? "What's Included" : 'Co je v ceně'}
@@ -904,7 +904,7 @@ Způsob platby: ${paymentMethod === 'stripe' ? 'Online karta (Stripe) - Zaplacen
             </div>
 
             {/* Itinerary Cards Grid */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '2rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 310px), 1fr))', gap: '1.5rem' }}>
               {filteredItineraries.map(rawItem => {
                 const item = localizePlan(rawItem);
                 const isSoldOut = !item.dates || item.dates.length === 0;
@@ -1437,7 +1437,7 @@ Způsob platby: ${paymentMethod === 'stripe' ? 'Online karta (Stripe) - Zaplacen
                 />
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '12px', marginBottom: '1rem' }}>
+              <div className="custom-builder-row" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 160px), 1fr))', gap: '12px', marginBottom: '1rem' }}>
                 <div className="form-group">
                   <label htmlFor="custom-country">{isEn ? 'Country' : 'Země'}</label>
                   <select id="custom-country" value={customCountry} onChange={e => setCustomCountry(e.target.value)} style={{ width: '100%', padding: '0.7rem', borderRadius: '8px', border: '1px solid var(--glass-border)', background: 'rgba(15,15,25,0.9)', color: '#fff' }}>

@@ -150,7 +150,7 @@ export function ProfilePage() {
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '1.5rem' }}>
         
         {/* Social / Info Section */}
         <div className="glass" style={{ padding: '2rem', borderRadius: '20px' }}>
@@ -251,7 +251,7 @@ export function ProfilePage() {
       </div>
 
       {/* Personalization: User's Custom Itineraries & Favorite Plans */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', marginTop: '2rem' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '1.5rem', marginTop: '1.5rem' }}>
         <div className="glass" style={{ padding: '2rem', borderRadius: '20px' }}>
           <h2 style={{ marginBottom: '1rem', fontSize: '1.5rem', color: 'var(--accent-color)' }}>
             <i className="fa-solid fa-wand-magic-sparkles"></i> {isEn ? `My Custom Itineraries (${myCustomPlans.length})` : `Moje vlastní itineráře (${myCustomPlans.length})`}

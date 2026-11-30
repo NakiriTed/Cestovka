@@ -36,13 +36,14 @@ export function HomePage() {
   return (
     <main>
       {/* Hero Section */}
-      <section className="hero" style={{ padding: '5rem 2rem 2rem', textAlign: 'center', position: 'relative' }}>
+      <section className="hero" style={{ padding: 'clamp(1.2rem, 5vw, 5rem) clamp(0.75rem, 3vw, 2rem) 2rem', textAlign: 'center', position: 'relative' }}>
         <div 
           className="glass hero-card" 
           style={{ 
             maxWidth: '920px', 
+            width: '100%',
             margin: '0 auto', 
-            padding: '3.5rem 2.5rem', 
+            padding: 'clamp(1.5rem, 5vw, 3.5rem) clamp(1rem, 4vw, 2.5rem)', 
             borderRadius: '24px',
             position: 'relative',
             overflow: 'hidden'
@@ -50,7 +51,7 @@ export function HomePage() {
         >
           <div style={{ position: 'relative', zIndex: 1 }}>
             {/* Curved Arch Title "TEDOVA ASIE" */}
-            <div style={{ width: '100%', maxWidth: '650px', margin: '0 auto -10px', textAlign: 'center' }}>
+            <div style={{ width: '100%', maxWidth: '650px', margin: '0 auto -6px', textAlign: 'center' }}>
               <svg viewBox="0 0 500 110" style={{ width: '100%', height: 'auto', overflow: 'visible' }}>
                 <path id="curve" d="M 30,105 A 240,110 0 0,1 470,105" fill="none" />
                 <text style={{ fontSize: '46px', fontWeight: 900, fill: 'var(--accent-color)', letterSpacing: '6px', fontFamily: "'Dela Gothic One', sans-serif", filter: 'drop-shadow(0 4px 15px rgba(239,35,60,0.4))' }}>
@@ -61,22 +62,22 @@ export function HomePage() {
               </svg>
             </div>
             
-            <h1 style={{ fontSize: '1.9rem', fontWeight: 700, color: 'var(--accent-color)', marginBottom: '1.2rem', textShadow: '0 2px 10px rgba(239,35,60,0.3)' }}>
+            <h1 style={{ fontSize: 'clamp(1.35rem, 4.5vw, 1.9rem)', fontWeight: 700, color: 'var(--accent-color)', marginBottom: '1rem', textShadow: '0 2px 10px rgba(239,35,60,0.3)', lineHeight: 1.25 }}>
               {isEn ? 'Discover the Soul & Flavors of East Asia' : 'Pojďme společně objevovat chutě Asie'}
             </h1>
 
-            <p style={{ fontSize: '1.15rem', color: 'var(--text-muted)', maxWidth: '750px', margin: '0 auto 2rem', lineHeight: 1.6 }}>
+            <p style={{ fontSize: 'clamp(0.95rem, 3vw, 1.15rem)', color: 'var(--text-muted)', maxWidth: '750px', margin: '0 auto 1.6rem', lineHeight: 1.6 }}>
               {t('home.hero.desc', 'Od stínů hory Fuji a odkazů samurajů až po křehkou krásu kvetoucích sakur. Zažijte cestu, na kterou nikdy nezapomenete.')}
             </p>
 
-            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '2.5rem' }}>
-              <Link to="/planner" className="btn btn-primary" style={{ textDecoration: 'none', padding: '0.8rem 1.8rem', fontSize: '1.05rem' }}>
+            <div className="hero-cta-group" style={{ display: 'flex', gap: '0.75rem', justifyContent: 'center', flexWrap: 'wrap', marginBottom: '2rem' }}>
+              <Link to="/planner" className="btn btn-primary" style={{ textDecoration: 'none', padding: '0.8rem 1.5rem', fontSize: '1rem' }}>
                 <i className="fa-solid fa-route"></i> {t('home.hero.cta', 'Začít plánovat cestu')}
               </Link>
-              <Link to="/japan" className="btn" style={{ background: 'rgba(255,255,255,0.1)', color: 'var(--text-main)', textDecoration: 'none', border: '1px solid var(--glass-border)', padding: '0.8rem 1.5rem' }}>
+              <Link to="/japan" className="btn" style={{ background: 'rgba(255,255,255,0.1)', color: 'var(--text-main)', textDecoration: 'none', border: '1px solid var(--glass-border)', padding: '0.75rem 1.25rem', fontSize: '0.95rem' }}>
                 🇯🇵 {isEn ? 'Japan' : 'Japonsko'}
               </Link>
-              <Link to="/korea" className="btn" style={{ background: 'rgba(255,255,255,0.1)', color: 'var(--text-main)', textDecoration: 'none', border: '1px solid var(--glass-border)', padding: '0.8rem 1.5rem' }}>
+              <Link to="/korea" className="btn" style={{ background: 'rgba(255,255,255,0.1)', color: 'var(--text-main)', textDecoration: 'none', border: '1px solid var(--glass-border)', padding: '0.75rem 1.25rem', fontSize: '0.95rem' }}>
                 🇰🇷 {isEn ? 'South Korea' : 'Jižní Korea'}
               </Link>
             </div>
@@ -120,8 +121,8 @@ export function HomePage() {
       </section>
 
       {/* Highlights Section */}
-      <section style={{ maxWidth: '1200px', margin: '3rem auto 4rem', padding: '0 2rem' }}>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem' }}>
+      <section style={{ maxWidth: '1200px', margin: '2rem auto 3rem', padding: '0 clamp(0.75rem, 3vw, 2rem)' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '1.5rem' }}>
           <div className="glass" style={{ padding: '2rem', borderRadius: '20px' }}>
             <i className="fa-solid fa-utensils" style={{ fontSize: '2.5rem', color: 'var(--accent-color)', marginBottom: '1rem' }}></i>
             <h2 style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>{isEn ? 'Authentic Asian Flavors' : 'Autentické chutě Asie'}</h2>
