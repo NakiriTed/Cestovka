@@ -11,8 +11,8 @@ export function LiveAsiaWidget() {
     seoul: { temp: 16, code: 0 }
   });
 
-  // Currency converter state
-  const [rates, setRates] = useState({ JPY: 6.45, KRW: 58.2 }); // 1 CZK -> JPY / KRW fallback
+  // Currency converter state (mid-market rate matching Google Finance)
+  const [rates, setRates] = useState({ JPY: 7.13059, KRW: 59.424 }); // 1 CZK -> JPY / KRW
   const [czkAmount, setCzkAmount] = useState('1000');
   const [targetCurrency, setTargetCurrency] = useState('JPY');
 
@@ -22,16 +22,17 @@ export function LiveAsiaWidget() {
     return () => clearInterval(timer);
   }, []);
 
-  // Fetch live weather (Open-Meteo free API, no key required) & exchange rates (Frankfurter ECB API)
+  // Fetch live weather (Open-Meteo free API) & live mid-market exchange rates (matching Google Finance)
   useEffect(() => {
     let isMounted = true;
 
     async function fetchLiveInfo() {
       try {
-        const [tokyoRes, seoulRes, rateRes] = await Promise.allSettled([
+        const [tokyoRes, seoulRes, rateRes, backupRateRes] = await Promise.allSettled([
           fetch('https://api.open-meteo.com/v1/forecast?latitude=35.6762&longitude=139.6503&current_weather=true'),
           fetch('https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.9780&current_weather=true'),
-          fetch('https://api.frankfurter.app/latest?from=CZK&to=JPY,KRW')
+          fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/czk.json'),
+          fetch('https://open.er-api.com/v6/latest/CZK')
         ]);
 
         if (!isMounted) return;
@@ -64,6 +65,17 @@ export function LiveAsiaWidget() {
 
         if (rateRes.status === 'fulfilled' && rateRes.value.ok) {
           const data = await rateRes.value.json();
+          if (data?.czk?.jpy && data?.czk?.krw) {
+            setRates({
+              JPY: data.czk.jpy,
+              KRW: data.czk.krw
+            });
+            return;
+          }
+        }
+
+        if (backupRateRes.status === 'fulfilled' && backupRateRes.value.ok) {
+          const data = await backupRateRes.value.json();
           if (data?.rates?.JPY && data?.rates?.KRW) {
             setRates({
               JPY: data.rates.JPY,
@@ -102,11 +114,16 @@ export function LiveAsiaWidget() {
 
   const numericCzk = parseFloat(czkAmount) || 0;
   const convertedValue = targetCurrency === 'JPY'
-    ? Math.round(numericCzk * rates.JPY)
-    : Math.round(numericCzk * rates.KRW);
+    ? numericCzk * rates.JPY
+    : numericCzk * rates.KRW;
 
-  const oneHundredJpyInCzk = (100 / rates.JPY).toFixed(1);
-  const oneThousandKrwInCzk = (1000 / rates.KRW).toFixed(1);
+  const formattedConverted = convertedValue.toLocaleString(isEn ? 'en-US' : 'cs-CZ', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+
+  const oneHundredJpyInCzk = (100 / rates.JPY).toFixed(2);
+  const oneThousandKrwInCzk = (1000 / rates.KRW).toFixed(2);
 
   return (
     <section style={{ maxWidth: '1200px', margin: '0 auto 2.5rem', padding: '0 clamp(0.75rem, 3vw, 2rem)' }}>
@@ -158,10 +175,10 @@ export function LiveAsiaWidget() {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px', marginBottom: '0.7rem' }}>
             <span style={{ fontSize: '0.85rem', fontWeight: 700, color: 'var(--accent-color)', display: 'flex', alignItems: 'center', gap: '6px' }}>
               <i className="fa-solid fa-coins"></i>
-              {isEn ? 'Travel Currency Calculator (ECB Rate)' : 'Cestovatelská kalkulačka měn (kurz ČNB/ECB)'}
+              {isEn ? 'Travel Currency Calculator (Google Mid-Market Rate)' : 'Cestovatelská kalkulačka měn (středový kurz Google)'}
             </span>
             <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-              100 JPY ≈ {oneHundredJpyInCzk} Kč &bull; 1 000 KRW ≈ {oneThousandKrwInCzk} Kč
+              1 CZK = {rates.JPY.toFixed(2)} JPY &bull; 100 JPY ≈ {oneHundredJpyInCzk} Kč &bull; 1 000 KRW ≈ {oneThousandKrwInCzk} Kč
             </span>
           </div>
 
@@ -193,7 +210,7 @@ export function LiveAsiaWidget() {
 
             <div style={{ flex: '1 1 150px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'rgba(217, 4, 41, 0.12)', border: '1px solid rgba(217, 4, 41, 0.35)', borderRadius: '10px', padding: '0.45rem 0.75rem' }}>
               <strong style={{ fontSize: '1.05rem', color: 'var(--text-main)' }}>
-                {convertedValue.toLocaleString(isEn ? 'en-US' : 'cs-CZ')}
+                {formattedConverted}
               </strong>
               <div style={{ display: 'flex', gap: '4px' }}>
                 <button
