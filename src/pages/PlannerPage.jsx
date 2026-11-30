@@ -99,6 +99,169 @@ export function PlannerPage() {
         { day: 'Day 9–11', title: 'Osaka Universal Studios', desc: 'Full day of fun at Universal Studios Japan.' },
         { day: 'Day 12', title: 'Return Flight', desc: 'Flight back home.' }
       ]
+    },
+    'jp-kr-xmas': {
+      title: 'Christmas Japan & South Korea (16 days)',
+      desc: 'Experience a magical Christmas in Kyoto, New Year’s Eve in neon Tokyo, and welcome the New Year in Seoul.',
+      duration: '16 days',
+      country: 'Japan 🇯🇵 & South Korea 🇰🇷',
+      tag: 'sightseeing',
+      included: [
+        'Flights Prague – Seoul – Osaka / Tokyo – Seoul – Prague',
+        'Accommodation in 3–4* hotels (14 nights)',
+        'Daily breakfast included',
+        'Experienced tour guide throughout the trip',
+        'Shinkansen bullet train transfers (Osaka – Kyoto – Tokyo)',
+        'New Year’s Eve program in Tokyo and New Year tour in Seoul'
+      ],
+      notIncluded: [
+        'Lunches and dinners',
+        'Personal expenses and souvenirs',
+        'Travel insurance'
+      ],
+      days: [
+        { day: 'Day 1 (Dec 20)', title: 'Departure from Prague', desc: 'Meeting at Prague Airport, check-in, and flight to Asia.' },
+        { day: 'Day 2 (Dec 21)', title: 'Arrival in Seoul & Flight to Osaka', desc: 'Landing at Incheon Airport in Seoul and connecting flight to Osaka, hotel check-in.' },
+        { day: 'Day 3 (Dec 22)', title: 'Osaka – Castle & Dotonbori', desc: 'Osaka Castle tour, Shinsekai district, and evening street food in Dotonbori.' },
+        { day: 'Day 4 (Dec 23)', title: 'Osaka – Modern Metropolis', desc: 'Umeda Sky Building, Kuromon Market, and Christmas lights in Osaka.' },
+        { day: 'Day 5 (Dec 24)', title: 'Transfer Osaka → Kyoto (Christmas Eve)', desc: 'Morning ride to Kyoto, stroll through historic Gion, and Christmas Eve dinner.' },
+        { day: 'Day 6 (Dec 25)', title: 'Kyoto – Fushimi Inari & Kiyomizu-dera', desc: 'Thousands of red torii gates at Fushimi Inari and historic Kiyomizu-dera Temple.' },
+        { day: 'Day 7 (Dec 26)', title: 'Kyoto – Arashiyama & Golden Pavilion', desc: 'Arashiyama Bamboo Grove and the iconic Golden Pavilion Kinkaku-ji.' },
+        { day: 'Day 8 (Dec 27)', title: 'Shinkansen Kyoto → Tokyo', desc: 'High-speed Shinkansen train to Tokyo, evening walk in Shinjuku.' },
+        { day: 'Day 9 (Dec 28)', title: 'Tokyo – Asakusa & Akihabara', desc: 'Senso-ji Temple in Asakusa, Sumida Park, and Akihabara electric town.' },
+        { day: 'Day 10 (Dec 29)', title: 'Tokyo – Shibuya & Harajuku', desc: 'Meiji Shrine, Harajuku fashion streets, and the famous Shibuya Crossing.' },
+        { day: 'Day 11 (Dec 30)', title: 'Tokyo – Odaiba & Tokyo Tower', desc: 'Futuristic Odaiba island, Tsukiji market, and night view from Tokyo Tower.' },
+        { day: 'Day 12 (Dec 31)', title: 'New Year’s Eve in Tokyo', desc: 'Shopping and traditional Japanese New Year celebrations (Hatsumode).' },
+        { day: 'Day 13 (Jan 1)', title: 'Flight Tokyo → Seoul', desc: 'New Year’s Day flight from Tokyo to South Korea’s capital Seoul.' },
+        { day: 'Day 14 (Jan 2)', title: 'Seoul – Royal Palaces & Bukchon', desc: 'Gyeongbokgung Palace, Bukchon Hanok Village, and Insadong.' },
+        { day: 'Day 15 (Jan 3)', title: 'Seoul – N Seoul Tower & Myeongdong', desc: 'Namsan Tower views, Myeongdong street food, and Korean BBQ.' },
+        { day: 'Day 16 (Jan 4)', title: 'Return Flight from Seoul', desc: 'Transfer to Incheon Airport and flight back to Prague.' }
+      ]
+    },
+    'jp-summer-gym': {
+      title: 'Summer Japan: Tokyo to Hiroshima + Fitness & Onsens (17 days)',
+      desc: 'Active summer journey across Japan: Tokyo, Mt. Fuji, Kyoto, Nara, Osaka, and Hiroshima with workouts in Japanese gyms.',
+      duration: '17 days',
+      country: 'Japan 🇯🇵',
+      tag: 'adrenaline',
+      included: [
+        'Flights Prague – Tokyo / Hiroshima – Prague',
+        'Accommodation in 3–4* hotels with gym or onsen access (15 nights)',
+        'Daily breakfast included',
+        'Experienced tour guide throughout the trip',
+        'Shinkansen bullet train transfers along the entire route',
+        'Admission to selected temples and landmarks'
+      ],
+      notIncluded: [
+        'Lunches and dinners',
+        'Day passes to premium gyms (Gold’s Gym Tokyo, etc.)',
+        'Personal expenses and travel insurance'
+      ],
+      days: [
+        { day: 'Day 1 (Aug 27)', title: 'Departure from Prague', desc: 'Meeting at Prague Airport and flight to Tokyo.' },
+        { day: 'Day 2 (Aug 28)', title: 'Arrival in Tokyo', desc: 'Arrival in Tokyo, hotel check-in, and evening stroll.' },
+        { day: 'Day 3 (Aug 29)', title: 'Tokyo – Shibuya & Harajuku', desc: 'Shibuya Crossing, Meiji Shrine, Harajuku, and optional local gym workout.' },
+        { day: 'Day 4 (Aug 30)', title: 'Tokyo – Asakusa & Akihabara', desc: 'Historic Senso-ji Temple, Tokyo Skytree, and Akihabara district.' },
+        { day: 'Day 5 (Aug 31)', title: 'Tokyo – Shinjuku & Tsukiji', desc: 'Tsukiji Fish Market, Shinjuku Gyoen gardens, and neon Shinjuku.' },
+        { day: 'Day 6 (Sep 1)', title: 'Tokyo – Odaiba & Roppongi', desc: 'Odaiba island, teamLab Planets, and evening Roppongi view.' },
+        { day: 'Day 7 (Sep 2)', title: 'Transfer Tokyo → Mt. Fuji', desc: 'Travel to Lake Kawaguchiko beneath Mt. Fuji and relax in a traditional onsen.' },
+        { day: 'Day 8 (Sep 3)', title: 'Mt. Fuji & Chureito Pagoda', desc: 'Hike up to Chureito Pagoda and panoramic views of sacred Mt. Fuji.' },
+        { day: 'Day 9 (Sep 4)', title: 'Transfer Mt. Fuji → Kyoto', desc: 'Shinkansen ride to Kyoto and evening walk through Gion.' },
+        { day: 'Day 10 (Sep 5)', title: 'Kyoto – Temples & Bamboo Grove', desc: 'Fushimi Inari, Golden Pavilion, and Arashiyama Bamboo Grove.' },
+        { day: 'Day 11 (Sep 6)', title: 'Kyoto & Day Trip to Nara', desc: 'Full-day trip to Nara to see the friendly deer and Great Buddha at Todai-ji.' },
+        { day: 'Day 12 (Sep 7)', title: 'Transfer Kyoto → Osaka', desc: 'Short ride to Osaka, Osaka Castle, and evening Dotonbori.' },
+        { day: 'Day 13 (Sep 8)', title: 'Osaka – Street Food & Shinsekai', desc: 'Kuromon Market, retro Shinsekai district, and takoyaki tasting.' },
+        { day: 'Day 14 (Sep 9)', title: 'Transfer Osaka → Hiroshima', desc: 'Shinkansen to Hiroshima and visit to the Peace Memorial Park.' },
+        { day: 'Day 15 (Sep 10)', title: 'Hiroshima & Miyajima Island', desc: 'Ferry to sacred Miyajima Island and the floating Torii gate of Itsukushima.' },
+        { day: 'Day 16 (Sep 11)', title: 'Departure from Hiroshima', desc: 'Final souvenir shopping and departure from Hiroshima Airport.' },
+        { day: 'Day 17 (Sep 12)', title: 'Arrival Home', desc: 'Arrival back in Prague.' }
+      ]
+    },
+    'jp-kanazawa': {
+      title: 'Samurai Trail: Osaka, Kyoto, Kanazawa & Tokyo (16 days)',
+      desc: 'Discover Japan from culinary Osaka and white Himeji Castle through Kyoto temples and samurai Kanazawa to modern Tokyo.',
+      duration: '16 days',
+      country: 'Japan 🇯🇵',
+      tag: 'sightseeing',
+      included: [
+        'Flights Prague – Osaka / Tokyo – Prague',
+        'Accommodation in 3–4* hotels (14 nights)',
+        'Daily breakfast included',
+        'Experienced tour guide throughout the trip',
+        'Shinkansen bullet train tickets (including Hokuriku Shinkansen via Kanazawa)',
+        'Admission to Himeji Castle and Kenroku-en Garden in Kanazawa'
+      ],
+      notIncluded: [
+        'Lunches and dinners',
+        'Personal expenses and souvenirs',
+        'Travel insurance'
+      ],
+      days: [
+        { day: 'Day 1 (Sep 4)', title: 'Departure from Prague', desc: 'Meeting at Prague Airport and flight to Japan.' },
+        { day: 'Day 2 (Sep 5)', title: 'Arrival in Osaka', desc: 'Arrival at Kansai Airport in Osaka, hotel transfer, and evening walk.' },
+        { day: 'Day 3 (Sep 6)', title: 'Osaka – Castle & Dotonbori', desc: 'Osaka Castle tour, Kuromon Market, and neon Dotonbori.' },
+        { day: 'Day 4 (Sep 7)', title: 'Osaka & Day Trip to Himeji Castle', desc: 'Trip to Japan’s most magnificent original samurai castle, Himeji.' },
+        { day: 'Day 5 (Sep 8)', title: 'Transfer Osaka → Kyoto', desc: 'Ride to Kyoto, Fushimi Inari Shrine, and historic Gion.' },
+        { day: 'Day 6 (Sep 9)', title: 'Kyoto – Golden Pavilion & Arashiyama', desc: 'Kinkaku-ji Golden Pavilion, Arashiyama Bamboo Grove, and Kiyomizu-dera.' },
+        { day: 'Day 7 (Sep 10)', title: 'Kyoto & Day Trip to Nara', desc: 'Day trip to Nara for the bowing deer in Nara Park and Todai-ji Temple.' },
+        { day: 'Day 8 (Sep 11)', title: 'Transfer Kyoto → Kanazawa', desc: 'Train journey to historic Kanazawa and Higashi Chaya geisha district.' },
+        { day: 'Day 9 (Sep 12)', title: 'Kanazawa – Kenroku-en & Samurai District', desc: 'Kenroku-en Garden, Nagamachi samurai district, and Omicho Market.' },
+        { day: 'Day 10 (Sep 13)', title: 'Shinkansen Kanazawa → Tokyo', desc: 'Hokuriku Shinkansen bullet train to Tokyo, evening Shinjuku.' },
+        { day: 'Day 11 (Sep 14)', title: 'Tokyo – Asakusa & Skytree', desc: 'Senso-ji Temple in Asakusa, Sumida River, and Tokyo Skytree.' },
+        { day: 'Day 12 (Sep 15)', title: 'Tokyo – Shibuya & Harajuku', desc: 'Meiji Shrine, Harajuku, and the iconic Shibuya Crossing.' },
+        { day: 'Day 13 (Sep 16)', title: 'Tokyo – Akihabara & Ginza', desc: 'Akihabara anime district, Imperial Palace gardens, and Ginza.' },
+        { day: 'Day 14 (Sep 17)', title: 'Tokyo – Odaiba & Farewell Dinner', desc: 'Odaiba island, souvenir shopping, and farewell group dinner.' },
+        { day: 'Day 15 (Sep 18)', title: 'Departure from Tokyo', desc: 'Airport transfer in Tokyo and flight back to Europe.' },
+        { day: 'Day 16 (Sep 19)', title: 'Arrival in Prague', desc: 'Arrival back in Prague.' }
+      ]
+    },
+    'jp-grand-2027': {
+      title: 'Grand Japan Expedition 2027: Kyushu to Tokyo (26 days)',
+      desc: 'The ultimate 26-day expedition across Japan from volcanic southern Kyushu (Kagoshima, Kumamoto, Fukuoka, Nagasaki) through Hiroshima, Osaka, Himeji, Nara, and Nagoya to Mt. Fuji and Tokyo.',
+      duration: '26 days',
+      country: 'Japan 🇯🇵',
+      tag: 'sightseeing',
+      included: [
+        'Flights Prague – Kagoshima / Tokyo – Prague',
+        'Accommodation in 3–4* hotels along the entire route (24 nights)',
+        'Daily breakfast included',
+        'Experienced tour guide for all 26 days',
+        'Nationwide JR Pass for Shinkansen bullet trains (Kyushu + Honshu)',
+        'Ferry to Sakurajima volcano and Miyajima Island'
+      ],
+      notIncluded: [
+        'Lunches and dinners',
+        'Personal expenses and souvenirs',
+        'Travel insurance'
+      ],
+      days: [
+        { day: 'Day 1 (Sep 2)', title: 'Departure from Prague', desc: 'Meeting at Prague Airport and flight to southern Japan.' },
+        { day: 'Day 2 (Sep 3)', title: 'Arrival in Kagoshima', desc: 'Arrival in Kagoshima in southern Kyushu and hotel check-in.' },
+        { day: 'Day 3 (Sep 4)', title: 'Kagoshima & Sakurajima Volcano', desc: 'Ferry trip to active volcano Sakurajima and Sengan-en gardens.' },
+        { day: 'Day 4 (Sep 5)', title: 'Transfer Kagoshima → Kumamoto', desc: 'Shinkansen to Kumamoto and tour of the mighty samurai Kumamoto Castle.' },
+        { day: 'Day 5 (Sep 6)', title: 'Transfer Kumamoto → Fukuoka', desc: 'Ride to Fukuoka, evening Yatai street food stalls, and Hakata ramen.' },
+        { day: 'Day 6 (Sep 7)', title: 'Fukuoka – Dazaifu & Canal City', desc: 'Dazaifu Tenmangu Shrine, Momochi Beach, and Canal City.' },
+        { day: 'Day 7 (Sep 8)', title: 'Transfer Fukuoka → Nagasaki', desc: 'Travel to the historic port city of Nagasaki.' },
+        { day: 'Day 8 (Sep 9)', title: 'Nagasaki – Peace Park & Mt. Inasa', desc: 'Peace Park, Dejima Island, and famous night view from Mt. Inasa.' },
+        { day: 'Day 9 (Sep 10)', title: 'Nagasaki – Glover Garden & Gunkanjima', desc: 'Historic Glover Garden and cruise to Battleship Island (Gunkanjima).' },
+        { day: 'Day 10 (Sep 11)', title: 'Shinkansen Nagasaki → Hiroshima', desc: 'High-speed train journey from Kyushu to Hiroshima on Honshu.' },
+        { day: 'Day 11 (Sep 12)', title: 'Hiroshima – Peace Memorial Park', desc: 'Peace Memorial Park, museum, and Hiroshima Okonomiyaki dinner.' },
+        { day: 'Day 12 (Sep 13)', title: 'Hiroshima & Miyajima Island', desc: 'Full-day trip to Miyajima Island, floating Torii gate, and Mt. Misen.' },
+        { day: 'Day 13 (Sep 14)', title: 'Transfer Hiroshima → Osaka', desc: 'Shinkansen to Osaka, Osaka Castle, and evening Dotonbori.' },
+        { day: 'Day 14 (Sep 15)', title: 'Osaka & Day Trip to Himeji Castle', desc: 'Excursion to the white Himeji Castle and Koko-en gardens.' },
+        { day: 'Day 15 (Sep 16)', title: 'Osaka (Nara Trip) → Nagoya', desc: 'Visit bowing deer in Nara and evening Shinkansen ride to Nagoya.' },
+        { day: 'Day 16 (Sep 17)', title: 'Nagoya – Castle & Technology Museum', desc: 'Nagoya Castle, Atsuta Shrine, and Railway/Toyota Museum.' },
+        { day: 'Day 17 (Sep 18)', title: 'Transfer Nagoya → Mt. Fuji', desc: 'Travel to Lake Kawaguchiko at the foot of sacred Mt. Fuji.' },
+        { day: 'Day 18 (Sep 19)', title: 'Mt. Fuji – Lake Kawaguchiko & Chureito', desc: 'Chureito Pagoda views, Kachi Kachi ropeway, and evening onsen.' },
+        { day: 'Day 19 (Sep 20)', title: 'Mt. Fuji – Oshino Hakkai & Five Lakes', desc: 'Crystal-clear ponds in traditional Oshino Hakkai village.' },
+        { day: 'Day 20 (Sep 21)', title: 'Transfer Mt. Fuji → Tokyo', desc: 'Travel to Japan’s capital Tokyo and evening Shinjuku views.' },
+        { day: 'Day 21 (Sep 22)', title: 'Tokyo – Asakusa & Akihabara', desc: 'Senso-ji Temple, Sumida River, and Akihabara electric town.' },
+        { day: 'Day 22 (Sep 23)', title: 'Tokyo – Shibuya & Harajuku', desc: 'Meiji Shrine, Harajuku, and Shibuya Crossing.' },
+        { day: 'Day 23 (Sep 24)', title: 'Tokyo – Tsukiji, Ginza & Tokyo Tower', desc: 'Tsukiji outer market, Hamarikyu gardens, and Tokyo Tower.' },
+        { day: 'Day 24 (Sep 25)', title: 'Tokyo – Odaiba & Farewell Evening', desc: 'Futuristic Odaiba island, gift shopping, and farewell dinner.' },
+        { day: 'Day 25 (Sep 26)', title: 'Departure from Tokyo', desc: 'Transfer to Tokyo airport and flight home.' },
+        { day: 'Day 26 (Sep 27)', title: 'Arrival in Prague', desc: 'Arrival back in Prague.' }
+      ]
     }
   };
 
@@ -277,7 +440,13 @@ export function PlannerPage() {
     'Pusan (Busan)': [35.1796, 129.0756],
     'Fuji (Kawaguchiko)': [35.5031, 138.7679],
     'Kanazawa': [36.5944, 136.6256],
-    'Nara': [34.6851, 135.8048]
+    'Nara': [34.6851, 135.8048],
+    'Himeji': [34.8394, 134.6939],
+    'Kagoshima': [31.5966, 130.5571],
+    'Kumamoto': [32.8032, 130.7079],
+    'Fukuoka': [33.5902, 130.4017],
+    'Nagasaki': [32.7503, 129.8779],
+    'Nagoya': [35.1815, 136.9066]
   };
 
   // Render Leaflet route map inside plan detail view

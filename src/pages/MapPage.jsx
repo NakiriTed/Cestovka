@@ -16,24 +16,36 @@ export function MapPage() {
     'Tokyo': {
       lat: 35.6762, lng: 139.6503, plans: [
         { planId: 'jp-gold', title: isEn ? 'Classic Japan: Golden Route (14 days)' : 'Zlatý okruh Japonskem (14 dní)', term: '14. 5. - 28. 5. 2026', tag: isEn ? 'Active date' : 'Aktivní termín' },
+        { planId: 'jp-kr-xmas', title: isEn ? 'Christmas Japan & South Korea (16 days)' : 'Vánoční Japonsko a Korea (16 dní)', term: '20. 12. 2026 - 4. 1. 2027', tag: isEn ? 'Christmas' : 'Vánoce' },
+        { planId: 'jp-summer-gym', title: isEn ? 'Summer Japan + Fitness & Onsens (17 days)' : 'Letní Japonsko + Fitness & Onseny (17 dní)', term: '27. 8. - 12. 9. 2026', tag: isEn ? 'Active' : 'Adrenalin' },
+        { planId: 'jp-kanazawa', title: isEn ? 'Samurai Trail: Osaka, Kyoto, Kanazawa & Tokyo (16 days)' : 'Samurajská cesta: Ósaka, Kjóto, Kanazawa & Tokio (16 dní)', term: '4. 9. - 19. 9. 2026', tag: isEn ? 'Sightseeing' : 'Poznávací' },
+        { planId: 'jp-grand-2027', title: isEn ? 'Grand Japan Expedition 2027 (26 days)' : 'Velká expedice Japonskem 2027 (26 dní)', term: '2. 9. - 27. 9. 2027', tag: isEn ? 'Expedition' : 'Expedice' },
         { planId: 'jp-anime', title: isEn ? 'Akihabara & Pop Culture (12 days)' : 'Akihabara & Pop-Kultura (12 dní)', term: isEn ? 'Sold out' : 'Obsazeno', tag: isEn ? 'Fun' : 'Zábava' }
       ]
     },
     'Kyoto': {
       lat: 35.0116, lng: 135.7681, plans: [
         { planId: 'jp-gold', title: isEn ? 'Classic Japan: Golden Route (14 days)' : 'Zlatý okruh Japonskem (14 dní)', term: '14. 5. - 28. 5. 2026', tag: isEn ? 'Active date' : 'Aktivní termín' },
+        { planId: 'jp-kr-xmas', title: isEn ? 'Christmas Japan & South Korea (16 days)' : 'Vánoční Japonsko a Korea (16 dní)', term: '20. 12. 2026 - 4. 1. 2027', tag: isEn ? 'Christmas' : 'Vánoce' },
+        { planId: 'jp-summer-gym', title: isEn ? 'Summer Japan + Fitness & Onsens (17 days)' : 'Letní Japonsko + Fitness & Onseny (17 dní)', term: '27. 8. - 12. 9. 2026', tag: isEn ? 'Active' : 'Adrenalin' },
+        { planId: 'jp-kanazawa', title: isEn ? 'Samurai Trail: Osaka, Kyoto, Kanazawa & Tokyo (16 days)' : 'Samurajská cesta: Ósaka, Kjóto, Kanazawa & Tokio (16 dní)', term: '4. 9. - 19. 9. 2026', tag: isEn ? 'Sightseeing' : 'Poznávací' },
         { planId: 'jp-anime', title: isEn ? 'Akihabara & Pop Culture (12 days)' : 'Akihabara & Pop-Kultura (12 dní)', term: isEn ? 'Sold out' : 'Obsazeno', tag: isEn ? 'Fun' : 'Zábava' }
       ]
     },
     'Osaka': {
       lat: 34.6937, lng: 135.5023, plans: [
         { planId: 'jp-gold', title: isEn ? 'Classic Japan: Golden Route (14 days)' : 'Zlatý okruh Japonskem (14 dní)', term: '14. 5. - 28. 5. 2026', tag: isEn ? 'Active date' : 'Aktivní termín' },
+        { planId: 'jp-kr-xmas', title: isEn ? 'Christmas Japan & South Korea (16 days)' : 'Vánoční Japonsko a Korea (16 dní)', term: '20. 12. 2026 - 4. 1. 2027', tag: isEn ? 'Christmas' : 'Vánoce' },
+        { planId: 'jp-summer-gym', title: isEn ? 'Summer Japan + Fitness & Onsens (17 days)' : 'Letní Japonsko + Fitness & Onseny (17 dní)', term: '27. 8. - 12. 9. 2026', tag: isEn ? 'Active' : 'Adrenalin' },
+        { planId: 'jp-kanazawa', title: isEn ? 'Samurai Trail: Osaka, Kyoto, Kanazawa & Tokyo (16 days)' : 'Samurajská cesta: Ósaka, Kjóto, Kanazawa & Tokio (16 dní)', term: '4. 9. - 19. 9. 2026', tag: isEn ? 'Sightseeing' : 'Poznávací' },
+        { planId: 'jp-grand-2027', title: isEn ? 'Grand Japan Expedition 2027 (26 days)' : 'Velká expedice Japonskem 2027 (26 dní)', term: '2. 9. - 27. 9. 2027', tag: isEn ? 'Expedition' : 'Expedice' },
         { planId: 'jp-anime', title: isEn ? 'Akihabara & Pop Culture (12 days)' : 'Akihabara & Pop-Kultura (12 dní)', term: isEn ? 'Sold out' : 'Obsazeno', tag: isEn ? 'Fun' : 'Zábava' }
       ]
     },
     'Soul (Seoul)': {
       lat: 37.5665, lng: 126.9780, plans: [
-        { planId: 'kr-seoul', title: isEn ? 'Best of South Korea (10 days)' : 'Korejská metropole & Historie (10 dní)', term: '1. 6. - 10. 6. 2026', tag: isEn ? 'Culture' : 'Exotika' }
+        { planId: 'kr-seoul', title: isEn ? 'Best of South Korea (10 days)' : 'Korejská metropole & Historie (10 dní)', term: '1. 6. - 10. 6. 2026', tag: isEn ? 'Culture' : 'Exotika' },
+        { planId: 'jp-kr-xmas', title: isEn ? 'Christmas Japan & South Korea (16 days)' : 'Vánoční Japonsko a Korea (16 dní)', term: '20. 12. 2026 - 4. 1. 2027', tag: isEn ? 'Christmas' : 'Vánoce' }
       ]
     },
     'Pusan (Busan)': {
@@ -43,7 +55,41 @@ export function MapPage() {
     },
     'Fuji (Kawaguchiko)': {
       lat: 35.5031, lng: 138.7679, plans: [
-        { planId: 'jp-gold', title: isEn ? 'Classic Japan: Golden Route (14 days)' : 'Zlatý okruh Japonskem (14 dní)', term: '14. 5. - 28. 5. 2026', tag: isEn ? 'Icon' : 'Ikona' }
+        { planId: 'jp-gold', title: isEn ? 'Classic Japan: Golden Route (14 days)' : 'Zlatý okruh Japonskem (14 dní)', term: '14. 5. - 28. 5. 2026', tag: isEn ? 'Icon' : 'Ikona' },
+        { planId: 'jp-summer-gym', title: isEn ? 'Summer Japan + Fitness & Onsens (17 days)' : 'Letní Japonsko + Fitness & Onseny (17 dní)', term: '27. 8. - 12. 9. 2026', tag: isEn ? 'Active' : 'Adrenalin' },
+        { planId: 'jp-grand-2027', title: isEn ? 'Grand Japan Expedition 2027 (26 days)' : 'Velká expedice Japonskem 2027 (26 dní)', term: '2. 9. - 27. 9. 2027', tag: isEn ? 'Expedition' : 'Expedice' }
+      ]
+    },
+    'Hiroshima': {
+      lat: 34.3853, lng: 132.4553, plans: [
+        { planId: 'jp-gold', title: isEn ? 'Classic Japan: Golden Route (14 days)' : 'Zlatý okruh Japonskem (14 dní)', term: '14. 5. - 28. 5. 2026', tag: isEn ? 'Active date' : 'Aktivní termín' },
+        { planId: 'jp-summer-gym', title: isEn ? 'Summer Japan + Fitness & Onsens (17 days)' : 'Letní Japonsko + Fitness & Onseny (17 dní)', term: '27. 8. - 12. 9. 2026', tag: isEn ? 'Active' : 'Adrenalin' },
+        { planId: 'jp-grand-2027', title: isEn ? 'Grand Japan Expedition 2027 (26 days)' : 'Velká expedice Japonskem 2027 (26 dní)', term: '2. 9. - 27. 9. 2027', tag: isEn ? 'Expedition' : 'Expedice' }
+      ]
+    },
+    'Kanazawa': {
+      lat: 36.5944, lng: 136.6256, plans: [
+        { planId: 'jp-kanazawa', title: isEn ? 'Samurai Trail: Osaka, Kyoto, Kanazawa & Tokyo (16 days)' : 'Samurajská cesta: Ósaka, Kjóto, Kanazawa & Tokio (16 dní)', term: '4. 9. - 19. 9. 2026', tag: isEn ? 'Sightseeing' : 'Poznávací' }
+      ]
+    },
+    'Kagoshima': {
+      lat: 31.5966, lng: 130.5571, plans: [
+        { planId: 'jp-grand-2027', title: isEn ? 'Grand Japan Expedition 2027 (26 days)' : 'Velká expedice Japonskem 2027 (26 dní)', term: '2. 9. - 27. 9. 2027', tag: isEn ? 'Expedition' : 'Expedice' }
+      ]
+    },
+    'Fukuoka': {
+      lat: 33.5902, lng: 130.4017, plans: [
+        { planId: 'jp-grand-2027', title: isEn ? 'Grand Japan Expedition 2027 (26 days)' : 'Velká expedice Japonskem 2027 (26 dní)', term: '2. 9. - 27. 9. 2027', tag: isEn ? 'Expedition' : 'Expedice' }
+      ]
+    },
+    'Nagasaki': {
+      lat: 32.7503, lng: 129.8779, plans: [
+        { planId: 'jp-grand-2027', title: isEn ? 'Grand Japan Expedition 2027 (26 days)' : 'Velká expedice Japonskem 2027 (26 dní)', term: '2. 9. - 27. 9. 2027', tag: isEn ? 'Expedition' : 'Expedice' }
+      ]
+    },
+    'Nagoya': {
+      lat: 35.1815, lng: 136.9066, plans: [
+        { planId: 'jp-grand-2027', title: isEn ? 'Grand Japan Expedition 2027 (26 days)' : 'Velká expedice Japonskem 2027 (26 dní)', term: '2. 9. - 27. 9. 2027', tag: isEn ? 'Expedition' : 'Expedice' }
       ]
     }
   };
