@@ -438,6 +438,8 @@ export function PlannerPage() {
     'Hiroshima': [34.3853, 132.4553],
     'Soul (Seoul)': [37.5665, 126.9780],
     'Pusan (Busan)': [35.1796, 129.0756],
+    'Čedžu (Jeju)': [33.4996, 126.5312],
+    'Jeju': [33.4996, 126.5312],
     'Fuji (Kawaguchiko)': [35.5031, 138.7679],
     'Kanazawa': [36.5944, 136.6256],
     'Nara': [34.6851, 135.8048],

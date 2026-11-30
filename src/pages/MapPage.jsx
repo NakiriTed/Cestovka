@@ -53,6 +53,11 @@ export function MapPage() {
         { planId: 'kr-seoul', title: isEn ? 'Best of South Korea (10 days)' : 'Korejská metropole & Historie (10 dní)', term: '1. 6. - 10. 6. 2026', tag: isEn ? 'Port city' : 'Přístav' }
       ]
     },
+    'Čedžu (Jeju)': {
+      lat: 33.4996, lng: 126.5312, plans: [
+        { planId: 'kr-seoul', title: isEn ? 'Best of South Korea (10 days)' : 'Korejská metropole & Historie (10 dní)', term: '1. 6. - 10. 6. 2026', tag: isEn ? 'Volcanic Island' : 'Sopečný ostrov' }
+      ]
+    },
     'Fuji (Kawaguchiko)': {
       lat: 35.5031, lng: 138.7679, plans: [
         { planId: 'jp-gold', title: isEn ? 'Classic Japan: Golden Route (14 days)' : 'Zlatý okruh Japonskem (14 dní)', term: '14. 5. - 28. 5. 2026', tag: isEn ? 'Icon' : 'Ikona' },
@@ -89,6 +94,25 @@ export function MapPage() {
     },
     'Nagoya': {
       lat: 35.1815, lng: 136.9066, plans: [
+        { planId: 'jp-grand-2027', title: isEn ? 'Grand Japan Expedition 2027 (26 days)' : 'Velká expedice Japonskem 2027 (26 dní)', term: '2. 9. - 27. 9. 2027', tag: isEn ? 'Expedition' : 'Expedice' }
+      ]
+    },
+    'Nara': {
+      lat: 34.6851, lng: 135.8048, plans: [
+        { planId: 'jp-gold', title: isEn ? 'Classic Japan: Golden Route (14 days)' : 'Zlatý okruh Japonskem (14 dní)', term: '14. 5. - 28. 5. 2026', tag: isEn ? 'Active date' : 'Aktivní termín' },
+        { planId: 'jp-summer-gym', title: isEn ? 'Summer Japan + Fitness & Onsens (17 days)' : 'Letní Japonsko + Fitness & Onseny (17 dní)', term: '27. 8. - 12. 9. 2026', tag: isEn ? 'Active' : 'Adrenalin' },
+        { planId: 'jp-kanazawa', title: isEn ? 'Samurai Trail: Osaka, Kyoto, Kanazawa & Tokyo (16 days)' : 'Samurajská cesta: Ósaka, Kjóto, Kanazawa & Tokio (16 dní)', term: '4. 9. - 19. 9. 2026', tag: isEn ? 'Sightseeing' : 'Poznávací' },
+        { planId: 'jp-grand-2027', title: isEn ? 'Grand Japan Expedition 2027 (26 days)' : 'Velká expedice Japonskem 2027 (26 dní)', term: '2. 9. - 27. 9. 2027', tag: isEn ? 'Expedition' : 'Expedice' }
+      ]
+    },
+    'Himeji': {
+      lat: 34.8394, lng: 134.6939, plans: [
+        { planId: 'jp-kanazawa', title: isEn ? 'Samurai Trail: Osaka, Kyoto, Kanazawa & Tokyo (16 days)' : 'Samurajská cesta: Ósaka, Kjóto, Kanazawa & Tokio (16 dní)', term: '4. 9. - 19. 9. 2026', tag: isEn ? 'Sightseeing' : 'Poznávací' },
+        { planId: 'jp-grand-2027', title: isEn ? 'Grand Japan Expedition 2027 (26 days)' : 'Velká expedice Japonskem 2027 (26 dní)', term: '2. 9. - 27. 9. 2027', tag: isEn ? 'Expedition' : 'Expedice' }
+      ]
+    },
+    'Kumamoto': {
+      lat: 32.8032, lng: 130.7079, plans: [
         { planId: 'jp-grand-2027', title: isEn ? 'Grand Japan Expedition 2027 (26 days)' : 'Velká expedice Japonskem 2027 (26 dní)', term: '2. 9. - 27. 9. 2027', tag: isEn ? 'Expedition' : 'Expedice' }
       ]
     }

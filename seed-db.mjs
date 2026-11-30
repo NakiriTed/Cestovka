@@ -90,7 +90,7 @@ const INITIAL_ITINERARIES = [
     image: 'https://storage.googleapis.com/cestovka-55f10.firebasestorage.app/img/Seoul.jpg',
     desc: 'Soul, Pusan, historické Gyeongju a ostrov Jeju. Spojení historie s K-popem a gastronomií.',
     dates: ['1. 6. - 10. 6. 2026', '10. 10. - 20. 10. 2026'],
-    cities: ['Soul (Seoul)', 'Pusan (Busan)'],
+    cities: ['Soul (Seoul)', 'Pusan (Busan)', 'Čedžu (Jeju)'],
     photos: [
       'https://storage.googleapis.com/cestovka-55f10.firebasestorage.app/img/Seoul.jpg'
     ],
