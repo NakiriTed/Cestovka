@@ -1,13 +1,61 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useData } from '../context/DataContext';
 import { useAuth } from '../context/AuthContext';
-import { uploadImageToFirestore } from '../firebase';
+import { uploadImageToFirestore, db, collection, getDocs, doc, updateDoc, deleteDoc } from '../firebase';
 
 export function AdminPage() {
   const { currentUser, loginWithEmail, logout } = useAuth();
   const [adminEmail, setAdminEmail] = useState('sykoratadeas2001@gmail.com');
   const [pass, setPass] = useState('');
-  const [adminTab, setAdminTab] = useState('itineraries'); // 'itineraries' | 'gallery' | 'forum'
+  const [adminTab, setAdminTab] = useState('itineraries'); // 'itineraries' | 'gallery' | 'forum' | 'reservations'
+  const [reservations, setReservations] = useState([]);
+  const [loadingReservations, setLoadingReservations] = useState(false);
+
+  const loadAllReservations = async () => {
+    if (!currentUser || currentUser.email !== 'sykoratadeas2001@gmail.com') return;
+    setLoadingReservations(true);
+    try {
+      const snap = await getDocs(collection(db, 'reservations'));
+      const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      list.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+      setReservations(list);
+    } catch (err) {
+      console.error('Chyba při načítání rezervací:', err);
+    } finally {
+      setLoadingReservations(false);
+    }
+  };
+
+  useEffect(() => {
+    if (currentUser?.email === 'sykoratadeas2001@gmail.com') {
+      loadAllReservations();
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentUser]);
+
+  const handleToggleReservationStatus = async (resItem) => {
+    const nextStatus = resItem.status === 'confirmed' ? 'pending' : 'confirmed';
+    try {
+      await updateDoc(doc(db, 'reservations', resItem.id), { status: nextStatus });
+      setReservations(prev => prev.map(r => r.id === resItem.id ? { ...r, status: nextStatus } : r));
+      triggerToast(nextStatus === 'confirmed' ? '✅ Rezervace potvrzena!' : '⏳ Stav vrácen na čekající');
+    } catch (err) {
+      console.error(err);
+      triggerToast('❌ Chyba při změně stavu rezervace');
+    }
+  };
+
+  const handleDeleteReservation = async (resId) => {
+    if (!window.confirm('Opravdu stornovat a smazat tuto rezervaci?')) return;
+    try {
+      await deleteDoc(doc(db, 'reservations', resId));
+      setReservations(prev => prev.filter(r => r.id !== resId));
+      triggerToast('🗑️ Rezervace byla smazána');
+    } catch (err) {
+      console.error(err);
+      triggerToast('❌ Chyba při mazání rezervace');
+    }
+  };
 
   const {
     itineraries, addItinerary, updateItinerary, deleteItinerary,
@@ -367,6 +415,12 @@ export function AdminPage() {
           >
             <i className="fa-solid fa-comments"></i> Fórum ({threads?.length || 0})
           </button>
+          <button 
+            className={`mode-tab-btn ${adminTab === 'reservations' ? 'active' : ''}`}
+            onClick={() => { setAdminTab('reservations'); loadAllReservations(); }}
+          >
+            <i className="fa-solid fa-calendar-check"></i> Rezervace klientů ({reservations.length})
+          </button>
         </div>
       </div>
 
@@ -509,6 +563,77 @@ export function AdminPage() {
               <p style={{ textAlign: 'center', color: 'var(--text-muted)' }}>Ve fóru zatím nejsou žádná témata.</p>
             )}
           </div>
+        </div>
+      )}
+
+      {/* RESERVATIONS CMS */}
+      {adminTab === 'reservations' && (
+        <div className="glass" style={{ padding: '2rem', borderRadius: '20px' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.5rem' }}>
+            <div>
+              <h2 style={{ margin: 0 }}>Správa přijatých rezervací zájezdů</h2>
+              <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', margin: '0.3rem 0 0' }}>
+                Potvrďte přijaté platby nebo spravujte objednávky klientů v reálném čase.
+              </p>
+            </div>
+            <button className="btn" style={{ background: 'rgba(255,255,255,0.1)', color: '#fff', fontSize: '0.9rem' }} onClick={loadAllReservations}>
+              <i className="fa-solid fa-rotate"></i> Obnovit seznam
+            </button>
+          </div>
+
+          {loadingReservations ? (
+            <p style={{ textAlign: 'center', padding: '2rem' }}><i className="fa-solid fa-spinner fa-spin"></i> Načítám rezervace z databáze...</p>
+          ) : reservations.length === 0 ? (
+            <p style={{ textAlign: 'center', color: 'var(--text-muted)', padding: '2rem' }}>Zatím nebyly přijaty žádné rezervace.</p>
+          ) : (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+              {reservations.map((res) => (
+                <div key={res.id} className="glass" style={{ padding: '1.4rem', borderRadius: '16px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', borderLeft: `4px solid ${res.status === 'confirmed' ? '#2ecc71' : '#f39c12'}` }}>
+                  <div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', marginBottom: '0.3rem' }}>
+                      <strong style={{ fontSize: '1.2rem' }}>{res.planTitle || 'Zájezd'}</strong>
+                      <span style={{
+                        fontSize: '0.78rem',
+                        fontWeight: 700,
+                        padding: '3px 10px',
+                        borderRadius: '12px',
+                        background: res.status === 'confirmed' ? 'rgba(46,204,113,0.18)' : 'rgba(243,156,18,0.18)',
+                        color: res.status === 'confirmed' ? '#2ecc71' : '#f39c12'
+                      }}>
+                        {res.status === 'confirmed' ? '✅ Potvrzeno & Zaplaceno' : '⏳ Čeká na potvrzení'}
+                      </span>
+                    </div>
+                    <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', margin: '0.2rem 0' }}>
+                      <i className="fa-solid fa-user"></i> <strong>{res.customerName || res.userEmail}</strong> ({res.customerAge ? `${res.customerAge} let, ` : ''}{res.customerEmail || res.userEmail}, tel: {res.customerPhone || '-'})
+                    </p>
+                    <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', margin: 0 }}>
+                      <i className="fa-regular fa-calendar"></i> Termín: <strong>{res.date}</strong> &bull; Cena: <strong style={{ color: 'var(--accent-color)' }}>{(Number(res.price) || 0).toLocaleString('cs-CZ')} Kč</strong> &bull; Platba: <strong>{res.paymentMethod === 'stripe' ? 'Karta (Stripe)' : 'QR / Převod'}</strong>
+                    </p>
+                  </div>
+
+                  <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                    <button
+                      type="button"
+                      className="btn"
+                      style={{ background: res.status === 'confirmed' ? 'rgba(243,156,18,0.2)' : '#2ecc71', color: '#fff', padding: '0.5rem 1rem', fontSize: '0.85rem' }}
+                      onClick={() => handleToggleReservationStatus(res)}
+                    >
+                      <i className={`fa-solid ${res.status === 'confirmed' ? 'fa-clock-rotate-left' : 'fa-check'}`}></i>{' '}
+                      {res.status === 'confirmed' ? 'Vrátit na čekající' : 'Potvrdit rezervaci'}
+                    </button>
+                    <button
+                      type="button"
+                      className="btn"
+                      style={{ background: '#e74c3c', color: '#fff', padding: '0.5rem 1rem', fontSize: '0.85rem' }}
+                      onClick={() => handleDeleteReservation(res.id)}
+                    >
+                      <i className="fa-solid fa-trash"></i> Stornovat
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       )}
 

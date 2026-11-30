@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../context/LanguageContext';
+import { LiveAsiaWidget } from '../components/LiveAsiaWidget';
 
 export function HomePage() {
   const { t, currentLang } = useLanguage();
@@ -121,7 +122,7 @@ export function HomePage() {
       </section>
 
       {/* Highlights Section */}
-      <section style={{ maxWidth: '1200px', margin: '2rem auto 3rem', padding: '0 clamp(0.75rem, 3vw, 2rem)' }}>
+      <section style={{ maxWidth: '1200px', margin: '2rem auto 2.5rem', padding: '0 clamp(0.75rem, 3vw, 2rem)' }}>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '1.5rem' }}>
           <div className="glass" style={{ padding: '2rem', borderRadius: '20px' }}>
             <i className="fa-solid fa-utensils" style={{ fontSize: '2.5rem', color: 'var(--accent-color)', marginBottom: '1rem' }}></i>
@@ -140,6 +141,9 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Live Destination Time, Weather & Currency Calculator */}
+      <LiveAsiaWidget />
     </main>
   );
 }

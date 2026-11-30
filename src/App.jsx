@@ -9,7 +9,7 @@ function ScrollToTop() {
   return null;
 }
 import { ThemeProvider } from './context/ThemeContext';
-import { LanguageProvider } from './context/LanguageContext';
+import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { AuthProvider } from './context/AuthContext';
 import { DataProvider } from './context/DataContext';
 
@@ -32,8 +32,38 @@ import { ContactPage } from './pages/ContactPage';
 import { CancellationPage } from './pages/CancellationPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { AdminPage } from './pages/AdminPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 
 import '../styles.css';
+
+function DocumentTitleUpdater() {
+  const { pathname } = useLocation();
+  const { currentLang } = useLanguage();
+  const isEn = currentLang === 'en';
+
+  useEffect(() => {
+    const brand = isEn ? "Ted's Eastern World" : 'Tedův východní svět';
+    const titles = {
+      '/': isEn ? `Home | ${brand}` : `${brand} | Japonsko & Jižní Korea`,
+      '/planner': isEn ? `Trip Planner | ${brand}` : `Plánovač zájezdů | ${brand}`,
+      '/map': isEn ? `Interactive Map | ${brand}` : `Interaktivní mapa | ${brand}`,
+      '/gallery': isEn ? `Photo Gallery | ${brand}` : `Fotogalerie | ${brand}`,
+      '/japan': isEn ? `Japan Guide | ${brand}` : `Průvodce Japonskem | ${brand}`,
+      '/korea': isEn ? `South Korea Guide | ${brand}` : `Průvodce Jižní Koreou | ${brand}`,
+      '/japonsky': isEn ? `Learn Japanese | ${brand}` : `Japonština | ${brand}`,
+      '/korejsky': isEn ? `Learn Korean | ${brand}` : `Korejština | ${brand}`,
+      '/about': isEn ? `About Me | ${brand}` : `O mně | ${brand}`,
+      '/forum': isEn ? `Community Forum | ${brand}` : `Cestovatelské fórum | ${brand}`,
+      '/contact': isEn ? `Contact | ${brand}` : `Kontakt | ${brand}`,
+      '/cancellation': isEn ? `Cancellation Policy | ${brand}` : `Storno podmínky | ${brand}`,
+      '/profile': isEn ? `User Profile | ${brand}` : `Můj profil | ${brand}`,
+      '/admin': `Admin CMS | ${brand}`
+    };
+    document.title = titles[pathname] || (isEn ? `Page Not Found (404) | ${brand}` : `Stránka nenalezena (404) | ${brand}`);
+  }, [pathname, isEn]);
+
+  return null;
+}
 
 export function App() {
   return (
@@ -43,6 +73,7 @@ export function App() {
           <DataProvider>
             <Router>
               <ScrollToTop />
+              <DocumentTitleUpdater />
               <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
                 <Navbar />
                 <div style={{ flex: 1 }}>
@@ -61,7 +92,7 @@ export function App() {
                     <Route path="/cancellation" element={<CancellationPage />} />
                     <Route path="/profile" element={<ProfilePage />} />
                     <Route path="/admin" element={<AdminPage />} />
-                    <Route path="*" element={<HomePage />} />
+                    <Route path="*" element={<NotFoundPage />} />
                   </Routes>
                 </div>
                 <Footer />

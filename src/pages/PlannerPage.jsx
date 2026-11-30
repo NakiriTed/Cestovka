@@ -574,6 +574,76 @@ export function PlannerPage() {
     );
   };
 
+  const handleExportPdf = (planObj) => {
+    if (!planObj) return;
+    const win = window.open('', '_blank', 'width=900,height=800');
+    if (!win) {
+      window.print();
+      return;
+    }
+
+    const daysHtml = (planObj.days || []).map(d => `
+      <div style="padding: 12px 16px; border-left: 4px solid #d90429; background: #f8f9fa; border-radius: 8px; margin-bottom: 10px; page-break-inside: avoid;">
+        <div style="font-weight: 800; color: #d90429; font-size: 13px;">${d.day}</div>
+        <div style="font-weight: 700; font-size: 16px; margin: 2px 0 4px;">${d.title}</div>
+        <div style="color: #4b5563; font-size: 14px;">${d.desc}</div>
+      </div>
+    `).join('');
+
+    const hotelsHtml = (planObj.accommodation?.hotels || []).map(h => `
+      <li><strong>${h.city}:</strong> ${h.name} (${h.pricePerNight?.toLocaleString('cs-CZ')} ${isEn ? 'CZK/night' : 'Kč/noc'})</li>
+    `).join('');
+
+    const includedHtml = (planObj.accommodation?.included || []).map(inc => `<li>✓ ${inc}</li>`).join('');
+
+    win.document.write(`
+      <!DOCTYPE html>
+      <html lang="${isEn ? 'en' : 'cs'}">
+      <head>
+        <meta charset="UTF-8" />
+        <title>${planObj.title} | ${isEn ? "Ted's Eastern World" : 'Tedův východní svět'}</title>
+        <style>
+          body { font-family: 'Segoe UI', Arial, sans-serif; color: #111827; max-width: 800px; margin: 0 auto; padding: 32px 24px; line-height: 1.5; }
+          .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid #d90429; padding-bottom: 16px; margin-bottom: 24px; }
+          .brand { font-size: 14px; font-weight: 800; color: #d90429; text-transform: uppercase; letter-spacing: 1px; }
+          h1 { font-size: 26px; margin: 6px 0 8px; color: #111827; }
+          .price { font-size: 24px; font-weight: 900; color: #d90429; text-align: right; }
+          .meta { font-size: 14px; color: #4b5563; }
+          h2 { font-size: 18px; color: #d90429; margin: 24px 0 12px; border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; }
+          ul { margin: 8px 0; padding-left: 20px; font-size: 14px; }
+          li { margin-bottom: 4px; }
+          .footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid #e5e7eb; font-size: 12px; color: #6b7280; text-align: center; }
+        </style>
+      </head>
+      <body>
+        <div class="header">
+          <div>
+            <div class="brand">⛩️ ${isEn ? "Ted's Eastern World • Official Trip Itinerary" : 'Tedův východní svět • Oficiální itinerář zájezdu'}</div>
+            <h1>${planObj.title}</h1>
+            <div class="meta">${planObj.country} &bull; ${planObj.duration} &bull; ${(planObj.cities || []).join(' ➔ ')}</div>
+          </div>
+          <div class="price">
+            ${planObj.price.toLocaleString('cs-CZ')} Kč
+            <div style="font-size: 12px; color: #6b7280; font-weight: 600;">${(planObj.dates || [])[0] || (isEn ? 'Sold Out' : 'Vyprodáno')}</div>
+          </div>
+        </div>
+        <p style="font-size: 15px; color: #374151; margin-bottom: 20px;">${planObj.desc}</p>
+        ${hotelsHtml ? `<h2>${isEn ? 'Accommodation Along the Route' : 'Ubytování na trase'}</h2><ul>${hotelsHtml}</ul>` : ''}
+        ${includedHtml ? `<h2>${isEn ? "What's Included in Price" : 'Co je zahrnuto v ceně'}</h2><ul style="list-style:none; padding-left:0;">${includedHtml}</ul>` : ''}
+        <h2>${isEn ? 'Day-by-Day Program' : 'Program zájezdu den po dni'}</h2>
+        ${daysHtml}
+        <div class="footer">
+          © 2026 ${isEn ? "Ted's Eastern World" : 'Tedův východní svět'} • sykoratadeas2001@gmail.com • https://cestovka-sigma.vercel.app
+        </div>
+        <script>
+          window.onload = function() { setTimeout(function() { window.print(); }, 250); };
+        </script>
+      </body>
+      </html>
+    `);
+    win.document.close();
+  };
+
   const handleGenerateAiDays = async () => {
     setIsGeneratingAiPlan(true);
     setAiPlanError('');
@@ -776,13 +846,25 @@ Způsob platby: ${paymentMethod === 'stripe' ? 'Online karta (Stripe) - Zaplacen
         const dp = localizePlan(activeDetailPlan);
         return (
         <div className="glass planner-detail-card" style={{ padding: 'clamp(1.25rem, 4vw, 3rem)', borderRadius: '24px' }}>
-          <button 
-            className="btn" 
-            style={{ background: 'rgba(255,255,255,0.1)', color: '#fff', marginBottom: '1.5rem' }}
-            onClick={() => setActiveDetailPlan(null)}
-          >
-            <i className="fa-solid fa-arrow-left"></i> {isEn ? 'Back to All Trips' : 'Zpět na přehled zájezdů'}
-          </button>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.8rem', marginBottom: '1.5rem' }}>
+            <button 
+              className="btn" 
+              style={{ background: 'rgba(255,255,255,0.1)', color: '#fff' }}
+              onClick={() => setActiveDetailPlan(null)}
+            >
+              <i className="fa-solid fa-arrow-left"></i> {isEn ? 'Back to All Trips' : 'Zpět na přehled zájezdů'}
+            </button>
+
+            <button
+              type="button"
+              className="btn"
+              onClick={() => handleExportPdf(dp)}
+              style={{ background: 'rgba(217, 4, 41, 0.14)', border: '1px solid var(--accent-color)', color: 'var(--text-main)', display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '0.65rem 1.25rem', fontSize: '0.92rem' }}
+            >
+              <i className="fa-solid fa-file-pdf" style={{ color: 'var(--accent-color)' }}></i>
+              {isEn ? 'Download Itinerary (PDF)' : 'Stáhnout itinerář (PDF)'}
+            </button>
+          </div>
 
           <div className="planner-detail-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1.5rem' }}>
             <div style={{ flex: '1 1 300px', minWidth: 0 }}>
